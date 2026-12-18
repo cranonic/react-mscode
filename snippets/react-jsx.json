@@ -1,0 +1,262 @@
+{
+  "React Arrow Function Export Component (JSX)": {
+    "prefix": "rafce",
+    "body": [
+      "export const ${1:ComponentName} = ({ $2 }) => {",
+      "\treturn (",
+      "\t\t<div>",
+      "\t\t\t$0",
+      "\t\t</div>",
+      "\t);",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "React arrow function component with default & named export (JSX)"
+  },
+  "React Function Export Component (JSX)": {
+    "prefix": "rfce",
+    "body": [
+      "export function ${1:ComponentName}({ $2 }) {",
+      "\treturn (",
+      "\t\t<div>",
+      "\t\t\t$0",
+      "\t\t</div>",
+      "\t);",
+      "}",
+      "",
+      "export default ${1:ComponentName};"
+    ],
+    "description": "React function declaration component with default & named export (JSX)"
+  },
+  "React useState Hook": {
+    "prefix": "usf",
+    "body": [
+      "const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState(${2:''});"
+    ],
+    "description": "React useState hook"
+  },
+  "React useEffect Hook": {
+    "prefix": "uef",
+    "body": [
+      "useEffect(() => {",
+      "\t$1",
+      "\treturn () => {",
+      "\t\t$2",
+      "\t};",
+      "}, [$0]);"
+    ],
+    "description": "React useEffect with cleanup"
+  },
+  "React useCallback Hook": {
+    "prefix": "ucb",
+    "body": [
+      "const ${1:handleAction} = useCallback((${2}) => {",
+      "\t$0",
+      "}, [$3]);"
+    ],
+    "description": "React useCallback hook"
+  },
+  "React useMemo Hook": {
+    "prefix": "umm",
+    "body": [
+      "const ${1:memoizedValue} = useMemo(() => {",
+      "\treturn $0;",
+      "}, [$2]);"
+    ],
+    "description": "React useMemo hook"
+  },
+  "React useRef Hook": {
+    "prefix": "uref",
+    "body": [
+      "const ${1:ref} = useRef(${2:null});"
+    ],
+    "description": "React useRef hook"
+  },
+  "React useContext Hook": {
+    "prefix": "uctx",
+    "body": [
+      "const ${1:value} = useContext(${2:MyContext});"
+    ],
+    "description": "React useContext hook"
+  },
+  "React useReducer Hook": {
+    "prefix": "ured",
+    "body": [
+      "const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:initialState});"
+    ],
+    "description": "React useReducer hook"
+  },
+  "React Context Provider + Hook (JSX)": {
+    "prefix": "ctx",
+    "body": [
+      "import { createContext, useContext } from 'react';",
+      "",
+      "const ${1:Theme}Context = createContext(undefined);",
+      "",
+      "export function ${1:Theme}Provider({ children, value }) {",
+      "\treturn <${1:Theme}Context.Provider value={value}>{children}</${1:Theme}Context.Provider>;",
+      "}",
+      "",
+      "export function use${1:Theme}() {",
+      "\tconst ctx = useContext(${1:Theme}Context);",
+      "\tif (!ctx) {",
+      "\t\tthrow new Error('use${1:Theme} must be used within a ${1:Theme}Provider');",
+      "\t}",
+      "\treturn ctx;",
+      "}",
+      "$0"
+    ],
+    "description": "Create React Context, Provider, and consumer hook (JSX)"
+  },
+  "React Higher-Order Component (JSX)": {
+    "prefix": "hoc",
+    "body": [
+      "export function with${1:Wrapper}(WrappedComponent) {",
+      "\tconst displayName = WrappedComponent.displayName || WrappedComponent.name || 'Component';",
+      "\tfunction ${1:Wrapper}Component(props) {",
+      "\t\treturn <WrappedComponent {...props} />;",
+      "\t}",
+      "\t${1:Wrapper}Component.displayName = `with${1:Wrapper}(${'${displayName}'})`;",
+      "\treturn ${1:Wrapper}Component;",
+      "}",
+      "$0"
+    ],
+    "description": "React Higher-Order Component (JSX)"
+  },
+  "React memo Component (JSX)": {
+    "prefix": "memo",
+    "body": [
+      "import { memo } from 'react';",
+      "",
+      "export const ${1:ComponentName} = memo(function ${1:ComponentName}({ $2 }) {",
+      "\treturn (",
+      "\t\t<div>",
+      "\t\t\t$0",
+      "\t\t</div>",
+      "\t);",
+      "});"
+    ],
+    "description": "React.memo wrapped functional component (JSX)"
+  },
+  "React forwardRef Component (JSX)": {
+    "prefix": "fwd",
+    "body": [
+      "import { forwardRef } from 'react';",
+      "",
+      "export const ${1:ComponentName} = forwardRef(function ${1:ComponentName}(props, ref) {",
+      "\treturn (",
+      "\t\t<div ref={ref}>",
+      "\t\t\t$0",
+      "\t\t</div>",
+      "\t);",
+      "});"
+    ],
+    "description": "React forwardRef component (JSX)"
+  },
+  "React.lazy Import": {
+    "prefix": "lazy",
+    "body": [
+      "const ${1:LazyComponent} = lazy(() => import('./${1:LazyComponent}'));"
+    ],
+    "description": "React.lazy dynamic component import"
+  },
+  "React Suspense Boundary": {
+    "prefix": "suspense",
+    "body": [
+      "<Suspense fallback={${1:<div>Loading...</div>}}>",
+      "\t$0",
+      "</Suspense>"
+    ],
+    "description": "React Suspense wrapper"
+  },
+  "React ErrorBoundary Class (JSX)": {
+    "prefix": "errb",
+    "body": [
+      "import { Component } from 'react';",
+      "",
+      "export class ${1:ErrorBoundary} extends Component {",
+      "\tconstructor(props) {",
+      "\t\tsuper(props);",
+      "\t\tthis.state = { hasError: false };",
+      "\t}",
+      "",
+      "\tstatic getDerivedStateFromError(error) {",
+      "\t\treturn { hasError: true, error };",
+      "\t}",
+      "",
+      "\tcomponentDidCatch(error, info) {",
+      "\t\tconsole.error('ErrorBoundary caught error:', error, info);",
+      "\t}",
+      "",
+      "\trender() {",
+      "\t\tif (this.state.hasError) {",
+      "\t\t\treturn this.props.fallback ?? <div>Something went wrong.</div>;",
+      "\t\t}",
+      "\t\treturn this.props.children;",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "React ErrorBoundary class component (JSX)"
+  },
+  "Next.js Use Client Directive": {
+    "prefix": "usecl",
+    "body": [
+      "'use client';",
+      "",
+      "$0"
+    ],
+    "description": "Insert Next.js 'use client' directive"
+  },
+  "React Server Component Async (JSX)": {
+    "prefix": "rsc",
+    "body": [
+      "export default async function ${1:ServerPage}() {",
+      "\t$0",
+      "\treturn (",
+      "\t\t<main>",
+      "\t\t\t<h1>${1:ServerPage}</h1>",
+      "\t\t</main>",
+      "\t);",
+      "}"
+    ],
+    "description": "Async React Server Component (JSX)"
+  },
+  "Next.js Server Action": {
+    "prefix": "act",
+    "body": [
+      "'use server';",
+      "",
+      "export async function ${1:submitAction}(formData) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Next.js Server Action function (JSX)"
+  },
+  "TanStack React Query useQuery": {
+    "prefix": "rq",
+    "body": [
+      "const { data, isLoading, error } = useQuery({",
+      "\tqueryKey: ['${1:items}'],",
+      "\tqueryFn: async () => {",
+      "\t\t$0",
+      "\t},",
+      "});"
+    ],
+    "description": "React Query useQuery hook (JSX)"
+  },
+  "Zustand Store (JSX)": {
+    "prefix": "zst",
+    "body": [
+      "import { create } from 'zustand';",
+      "",
+      "export const use${1:App}Store = create((set) => ({",
+      "\t${2:count}: 0,",
+      "\t${3:increment}: () => set((state) => ({ ${2:count}: state.${2:count} + 1 })),",
+      "}));",
+      "$0"
+    ],
+    "description": "Zustand store (JSX)"
+  }
+}

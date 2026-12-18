@@ -1,0 +1,486 @@
+{
+  "react.performance.mode": {
+    "title": "Performance Mode",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "full", "balanced", "lowMemory"],
+    "enumDescriptions": [
+      "Automatically choose balanced or low-memory mode based on device RAM and live memory pressure.",
+      "Enable all P0/P1 features including on-type ESLint, outline AST parsing, and full TS hints.",
+      "Recommended mobile-friendly profile: ESLint on save, AST outline, max 2 background processes.",
+      "Minimize RAM usage: ESLint manual-only, lightweight regex outline, max 1 background process."
+    ],
+    "description": "Master performance and memory profile for React tooling.",
+    "subCategory": "React > Performance",
+    "order": 1
+  },
+  "react.performance.autoDowngrade": {
+    "title": "Auto-Downgrade on Memory Pressure",
+    "type": "boolean",
+    "default": true,
+    "description": "Automatically step down one performance mode when Android/system memory pressure is reported.",
+    "subCategory": "React > Performance",
+    "order": 2
+  },
+  "react.performance.autoUpgrade": {
+    "title": "Auto-Upgrade After Recovery",
+    "type": "boolean",
+    "default": false,
+    "description": "Automatically step back up after >=120s of stable memory recovery (never above your chosen cap).",
+    "subCategory": "React > Performance",
+    "order": 3
+  },
+  "react.performance.idleStopMinutes": {
+    "title": "Idle Auto-Stop Timeout (Minutes)",
+    "type": "number",
+    "default": 10,
+    "minimum": 0,
+    "maximum": 120,
+    "description": "Stop idle ESLint/tool background processes after inactivity (0 disables auto-stop).",
+    "subCategory": "React > Performance",
+    "order": 4
+  },
+  "react.performance.maxBackgroundProcesses": {
+    "title": "Max Background Processes",
+    "type": "number",
+    "default": 2,
+    "minimum": 1,
+    "maximum": 6,
+    "description": "Maximum concurrent background processes spawned by the React extension.",
+    "subCategory": "React > Performance",
+    "order": 5
+  },
+  "react.performance.showModeInStatusBar": {
+    "title": "Show React Mode in Status Bar",
+    "type": "boolean",
+    "default": true,
+    "description": "Display detected React framework, TS/JS mode, and active performance profile in the status bar.",
+    "subCategory": "React > Performance",
+    "order": 6
+  },
+
+  "react.features.eslint": {
+    "title": "ESLint Diagnostics",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "on", "off"],
+    "description": "Control ESLint single-file diagnostics (`auto` follows the active performance mode).",
+    "subCategory": "React > Features",
+    "order": 10
+  },
+  "react.eslint.run": {
+    "title": "ESLint Run Trigger",
+    "type": "select",
+    "default": "onSave",
+    "enum": ["onSave", "onType", "off"],
+    "description": "When to run single-file ESLint (`onType` runs debounced in Full mode or when ESLint is forced on).",
+    "subCategory": "React > Features",
+    "order": 11
+  },
+  "react.eslint.useProjectConfig": {
+    "title": "Use Project ESLint Config",
+    "type": "boolean",
+    "default": true,
+    "description": "Respect the workspace ESLint configuration when linting files.",
+    "subCategory": "React > Features",
+    "order": 12
+  },
+  "react.features.format": {
+    "title": "Enable React Formatting",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable Prettier-backed formatting for JSX/TSX files.",
+    "subCategory": "React > Features",
+    "order": 13
+  },
+  "react.format.provider": {
+    "title": "Formatter Provider",
+    "type": "select",
+    "default": "prettier",
+    "enum": ["prettier", "none"],
+    "description": "Select the formatting provider (`none` avoids overlapping with another formatter extension).",
+    "subCategory": "React > Features",
+    "order": 14
+  },
+  "react.features.devServerPreview": {
+    "title": "Enable Dev Server & Preview",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable Vite/Next/CRA/Expo dev server start/stop commands and integrated preview.",
+    "subCategory": "React > Features",
+    "order": 15
+  },
+  "react.features.classNameCompletion": {
+    "title": "Class Name Completion (Reserved)",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "on", "off"],
+    "description": "Reserved preference for Tailwind/CSS Module class-name completion.",
+    "subCategory": "React > Features",
+    "order": 16
+  },
+  "react.features.refactors": {
+    "title": "Enable Refactors (Lazy AST)",
+    "type": "boolean",
+    "default": true,
+    "description": "Enable lazy-loaded React refactoring helpers when supported.",
+    "subCategory": "React > Features",
+    "order": 17
+  },
+  "react.features.outline": {
+    "title": "Enable Component Outline Tree",
+    "type": "boolean",
+    "default": true,
+    "description": "Show components, hooks, and props from the active React file in the React Outline tree view.",
+    "subCategory": "React > Features",
+    "order": 18
+  },
+  "react.features.testRunner": {
+    "title": "Test Runner Mode",
+    "type": "select",
+    "default": "onDemand",
+    "enum": ["onDemand", "off"],
+    "description": "Run Vitest/Jest commands on demand.",
+    "subCategory": "React > Features",
+    "order": 19
+  },
+  "react.features.devtools": {
+    "title": "React DevTools Integration (Opt-in)",
+    "type": "boolean",
+    "default": false,
+    "description": "Reserved toggle for lightweight component inspection (off by default to save RAM).",
+    "subCategory": "React > Features",
+    "order": 20
+  },
+  "react.typescript.inlayHints": {
+    "title": "TypeScript Inlay Hints Override",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "on", "off"],
+    "description": "Coordinate TypeScript inlay hints according to performance mode unless explicitly overridden.",
+    "subCategory": "React > Features",
+    "order": 21
+  },
+  "react.typescript.semanticTokens": {
+    "title": "TypeScript Semantic Tokens Override",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "on", "off"],
+    "description": "Coordinate TypeScript semantic highlighting preference (`auto` follows performance mode).",
+    "subCategory": "React > Features",
+    "order": 22
+  },
+
+  "react.editing.autoCloseTag": {
+    "title": "Auto-Close JSX Tags",
+    "type": "boolean",
+    "default": true,
+    "description": "Automatically close JSX opening tags when typing `>`.",
+    "subCategory": "React > Editing",
+    "order": 30
+  },
+  "react.editing.autoQuoteAttributes": {
+    "title": "Auto-Quote JSX Attributes",
+    "type": "boolean",
+    "default": true,
+    "description": "Automatically insert quotes after JSX attributes (`=`).",
+    "subCategory": "React > Editing",
+    "order": 31
+  },
+  "react.editing.emmetInJsx": {
+    "title": "Emmet in JSX",
+    "type": "boolean",
+    "default": true,
+    "description": "Allow Emmet abbreviations inside JSX markup when supported by editor.",
+    "subCategory": "React > Editing",
+    "order": 32
+  },
+  "react.editing.jsxQuote": {
+    "title": "JSX Attribute Quote Style",
+    "type": "select",
+    "default": "double",
+    "enum": ["double", "single"],
+    "description": "Preferred quote style for JSX attributes when formatting (`jsxSingleQuote` equivalent).",
+    "subCategory": "React > Editing",
+    "order": 33
+  },
+  "react.editing.renameTagPair": {
+    "title": "Rename Paired JSX Tags",
+    "type": "boolean",
+    "default": true,
+    "description": "Synchronize opening and closing JSX tag names via linked editing when enabled.",
+    "subCategory": "React > Editing",
+    "order": 34
+  },
+
+  "react.component.style": {
+    "title": "Component Function Style",
+    "type": "select",
+    "default": "function",
+    "enum": ["function", "arrow"],
+    "description": "Generate components using `function` declarations or `const` arrow functions.",
+    "subCategory": "React > Templates",
+    "order": 40
+  },
+  "react.component.exportStyle": {
+    "title": "Component Export Style",
+    "type": "select",
+    "default": "named",
+    "enum": ["named", "default"],
+    "description": "Export generated components as named exports or default exports.",
+    "subCategory": "React > Templates",
+    "order": 41
+  },
+  "react.component.propsStyle": {
+    "title": "TypeScript Props Style",
+    "type": "select",
+    "default": "interface",
+    "enum": ["interface", "type", "inline"],
+    "description": "How props are typed in generated TypeScript React components.",
+    "subCategory": "React > Templates",
+    "order": 42
+  },
+  "react.component.createFolder": {
+    "title": "Create Component Folder",
+    "type": "boolean",
+    "default": false,
+    "description": "Create `<Name>/<Name>.tsx` plus a barrel `index.ts` when generating a component.",
+    "subCategory": "React > Templates",
+    "order": 43
+  },
+  "react.component.cssModule": {
+    "title": "Component Stylesheet",
+    "type": "select",
+    "default": "none",
+    "enum": ["none", "css", "module.css", "scss", "tailwind"],
+    "description": "Optional companion stylesheet or Tailwind class utility generated alongside new components.",
+    "subCategory": "React > Templates",
+    "order": 44
+  },
+  "react.component.withTest": {
+    "title": "Generate Companion Test File",
+    "type": "boolean",
+    "default": false,
+    "description": "Generate a `.test.tsx`/`.test.jsx` file alongside new components and hooks.",
+    "subCategory": "React > Templates",
+    "order": 45
+  },
+  "react.component.memo": {
+    "title": "Wrap Generated Components in React.memo",
+    "type": "boolean",
+    "default": false,
+    "description": "Wrap generated components with `React.memo` by default.",
+    "subCategory": "React > Templates",
+    "order": 46
+  },
+  "react.hooks.fileSuffix": {
+    "title": "Hook File Suffix",
+    "type": "select",
+    "default": "ts",
+    "enum": ["ts", "js"],
+    "description": "Default file extension suffix used by `React: New Hook...` when auto-detection is ambiguous.",
+    "subCategory": "React > Templates",
+    "order": 47
+  },
+  "react.imports.reactImport": {
+    "title": "Default React Import",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "always", "never"],
+    "description": "Whether generated files include `import React from 'react'` (`never` for React 17+ automatic JSX runtime).",
+    "subCategory": "React > Templates",
+    "order": 48
+  },
+  "react.imports.fileExtensionInImport": {
+    "title": "Include File Extension in Imports",
+    "type": "boolean",
+    "default": false,
+    "description": "Include file extensions in generated relative imports.",
+    "subCategory": "React > Templates",
+    "order": 49
+  },
+
+  "react.devServer.command": {
+    "title": "Dev Server Command Override",
+    "type": "string",
+    "default": "",
+    "description": "Custom dev server command (e.g. `npm run dev`). Leave empty to auto-detect Vite/Next/CRA/Expo.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 50
+  },
+  "react.devServer.port": {
+    "title": "Dev Server Port",
+    "type": "number",
+    "default": 0,
+    "minimum": 0,
+    "maximum": 65535,
+    "description": "Preferred dev server port (0 lets the framework pick its default or open port).",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 51
+  },
+  "react.devServer.autoStart": {
+    "title": "Auto-Start Dev Server",
+    "type": "boolean",
+    "default": false,
+    "description": "Do not auto-start the dev server by default to preserve device memory.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 52
+  },
+  "react.devServer.openPreview": {
+    "title": "Open Browser Preview on Ready",
+    "type": "select",
+    "default": "ask",
+    "enum": ["ask", "always", "never"],
+    "description": "Prompt, always open, or skip opening Mono Browser when the dev server prints its local URL.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 53
+  },
+  "react.devServer.stopOnWorkspaceClose": {
+    "title": "Stop Dev Server on Workspace Close",
+    "type": "boolean",
+    "default": true,
+    "description": "Automatically stop the managed React dev server when switching or closing the workspace.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 54
+  },
+  "react.packageManager": {
+    "title": "Package Manager",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "npm", "pnpm", "yarn", "bun"],
+    "description": "Package manager used for install, dev, and test tasks (`auto` detects from lockfiles).",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 55
+  },
+  "react.execBackend": {
+    "title": "Execution Backend",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "native", "proot"],
+    "description": "Preferred terminal environment for managed React processes and tasks.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 56
+  },
+  "react.test.runner": {
+    "title": "Test Runner",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "vitest", "jest"],
+    "description": "Preferred unit test runner (`auto` detects Vitest or Jest from package.json).",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 57
+  },
+  "react.test.runOnSave": {
+    "title": "Run Tests on Save",
+    "type": "boolean",
+    "default": false,
+    "description": "Automatically run the matching test file when saved.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 58
+  },
+  "react.test.command": {
+    "title": "Test Command Override",
+    "type": "string",
+    "default": "",
+    "description": "Custom test command override. Leave empty to use the detected runner.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 59
+  },
+  "react.watch.exclude": {
+    "title": "Watcher Excluded Directories",
+    "type": "array",
+    "default": ["node_modules", "dist", ".next", "build", "coverage", ".expo"],
+    "description": "Directories skipped when scanning or watching React workspace files.",
+    "subCategory": "React > Dev Server & Tools",
+    "order": 60
+  },
+
+  "react.hooks.rulesOfHooks": {
+    "title": "Rules of Hooks Severity",
+    "type": "select",
+    "default": "warn",
+    "enum": ["off", "warn", "error"],
+    "description": "Lightweight Rules of Hooks heuristic fallback severity when ESLint is disabled or unavailable.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 70
+  },
+  "react.hooks.exhaustiveDeps": {
+    "title": "Exhaustive Deps Severity",
+    "type": "select",
+    "default": "warn",
+    "enum": ["off", "warn", "error"],
+    "description": "Diagnostic severity applied to `react-hooks/exhaustive-deps` findings from ESLint.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 71
+  },
+  "react.trace.level": {
+    "title": "Trace Log Level",
+    "type": "select",
+    "default": "off",
+    "enum": ["off", "info", "debug"],
+    "description": "Verbosity for diagnostics and lifecycle logging in the `React` output channel.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 72
+  },
+  "react.telemetry.perfMarks": {
+    "title": "Record Local Performance Marks",
+    "type": "boolean",
+    "default": false,
+    "description": "Record local timing marks to the `React` output channel for profiling.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 73
+  },
+  "react.tailwind.enable": {
+    "title": "Tailwind CSS Integration",
+    "type": "select",
+    "default": "auto",
+    "enum": ["auto", "on", "off"],
+    "description": "Detect and enable Tailwind utility-friendly generation and completion hints.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 74
+  },
+  "react.tailwind.classAttributes": {
+    "title": "Tailwind Class Attributes",
+    "type": "array",
+    "default": ["className", "class", "tw"],
+    "description": "JSX attribute names treated as Tailwind class lists.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 75
+  },
+  "react.tailwind.functions": {
+    "title": "Tailwind Helper Functions",
+    "type": "array",
+    "default": ["clsx", "cn", "cva", "twMerge"],
+    "description": "Helper functions recognized as Tailwind class builders.",
+    "subCategory": "React > Diagnostics & Advanced",
+    "order": 76
+  },
+
+  "react.actions.restartServices": {
+    "title": "Restart React Services",
+    "type": "button",
+    "buttonLabel": "Restart React Services",
+    "buttonAction": "react.restartServices",
+    "description": "Refresh project detection, re-apply the active performance mode, and restart React outline/diagnostics.",
+    "subCategory": "React > Actions",
+    "order": 90
+  },
+  "react.actions.clearCache": {
+    "title": "Clear React Cache",
+    "type": "button",
+    "buttonLabel": "Clear React Cache",
+    "buttonAction": "react.clearCache",
+    "description": "Clear cached project metadata, ESLint diagnostics, and prompt state.",
+    "subCategory": "React > Actions",
+    "order": 91
+  },
+  "react.actions.openOutput": {
+    "title": "Open React Output",
+    "type": "button",
+    "buttonLabel": "Open React Output",
+    "buttonAction": "react.openOutput",
+    "description": "Focus the `React` output channel for logs, dev server output, and diagnostics.",
+    "subCategory": "React > Actions",
+    "order": 92
+  }
+}

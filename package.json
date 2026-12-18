@@ -1,0 +1,15 @@
+{
+  "name": "mscode-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "React & JSX/TSX development toolkit for Mono Studio",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "msce build",
+    "package": "msce package",
+    "validate": "msce validate"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

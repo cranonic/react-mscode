@@ -1,0 +1,207 @@
+{
+  "id": "mscode.react",
+  "name": "React",
+  "publisher": "mscode",
+  "description": "React & JSX/TSX development toolkit for Mono Studio — project detection, adaptive performance & memory modes, snippets, component/hook/context/page generators, ESLint diagnostics, Prettier formatting, Component Outline tree, and Vite/Next/Expo dev server preview.",
+  "version": "0.1.0",
+  "category": "Language Support",
+  "tags": [
+    "react",
+    "jsx",
+    "tsx",
+    "vite",
+    "nextjs",
+    "expo",
+    "eslint",
+    "prettier",
+    "snippets",
+    "frontend"
+  ],
+  "permissions": ["processes.spawn", "terminal.exec"],
+  "activates": ["typescriptreact", "javascriptreact"],
+  "icon": "icon.png",
+  "iconColor": "#61DAFB",
+  "iconLetter": "R",
+  "main": "dist/main.js",
+  "source": "src/main.ts",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE.txt",
+  "contributes": {
+    "configuration": "settings.json",
+    "snippets": [
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/react-tsx.json"
+      },
+      {
+        "language": "javascriptreact",
+        "path": "./snippets/react-jsx.json"
+      }
+    ],
+    "commands": [
+      {
+        "id": "react.newComponent",
+        "title": "React: New Component...",
+        "icon": "new-file"
+      },
+      {
+        "id": "react.newHook",
+        "title": "React: New Hook...",
+        "icon": "new-file"
+      },
+      {
+        "id": "react.newContext",
+        "title": "React: New Context...",
+        "icon": "new-file"
+      },
+      {
+        "id": "react.newPage",
+        "title": "React: New Page / Route...",
+        "icon": "new-file"
+      },
+      {
+        "id": "react.runDev",
+        "title": "React: Start Dev Server",
+        "icon": "play"
+      },
+      {
+        "id": "react.stopDev",
+        "title": "React: Stop Dev Server",
+        "icon": "debug-stop"
+      },
+      {
+        "id": "react.openPreview",
+        "title": "React: Open Dev Preview",
+        "icon": "globe"
+      },
+      {
+        "id": "react.runTests",
+        "title": "React: Run Tests",
+        "icon": "beaker"
+      },
+      {
+        "id": "react.runTestFile",
+        "title": "React: Run Current Test File",
+        "icon": "play"
+      },
+      {
+        "id": "react.rerunFailed",
+        "title": "React: Re-run Failed Tests",
+        "icon": "refresh"
+      },
+      {
+        "id": "react.install",
+        "title": "React: Install Dependencies",
+        "icon": "package"
+      },
+      {
+        "id": "react.eslintFile",
+        "title": "React: Lint Current File (ESLint)",
+        "icon": "warning"
+      },
+      {
+        "id": "react.setPerformanceMode",
+        "title": "React: Select Performance Mode...",
+        "icon": "settings"
+      },
+      {
+        "id": "react.statusActions",
+        "title": "React: Project & Performance Controls",
+        "icon": "code"
+      },
+      {
+        "id": "react.restartServices",
+        "title": "React: Restart Services",
+        "icon": "refresh"
+      },
+      {
+        "id": "react.clearCache",
+        "title": "React: Clear Cache",
+        "icon": "clear-all"
+      },
+      {
+        "id": "react.openOutput",
+        "title": "React: Open Output",
+        "icon": "output"
+      },
+      {
+        "id": "react.refreshOutline",
+        "title": "React: Refresh Component Outline",
+        "icon": "refresh"
+      }
+    ],
+    "menus": {
+      "sidebar/files/tree/nfile": [
+        {
+          "command": "react.newComponent",
+          "label": "React Component...",
+          "icon": "new-file",
+          "when": "workspacePath != null",
+          "order": 30
+        },
+        {
+          "command": "react.newHook",
+          "label": "React Hook...",
+          "icon": "new-file",
+          "when": "workspacePath != null",
+          "order": 31
+        },
+        {
+          "command": "react.newContext",
+          "label": "React Context...",
+          "icon": "new-file",
+          "when": "workspacePath != null",
+          "order": 32
+        },
+        {
+          "command": "react.newPage",
+          "label": "React Page / Route...",
+          "icon": "new-file",
+          "when": "workspacePath != null",
+          "order": 33
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "react.eslintFile",
+          "label": "React: Lint File",
+          "icon": "warning",
+          "when": "editorLangId == 'typescriptreact' || editorLangId == 'javascriptreact'",
+          "order": 40
+        },
+        {
+          "command": "react.runTestFile",
+          "label": "React: Run Test File",
+          "icon": "beaker",
+          "when": "editorLangId == 'typescriptreact' || editorLangId == 'javascriptreact'",
+          "order": 41
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "react.runDev",
+          "label": "React: Start Dev Server",
+          "icon": "play",
+          "when": "editorLangId == 'typescriptreact' || editorLangId == 'javascriptreact'",
+          "order": 20
+        },
+        {
+          "command": "react.stopDev",
+          "label": "React: Stop Dev Server",
+          "icon": "debug-stop",
+          "when": "editorLangId == 'typescriptreact' || editorLangId == 'javascriptreact'",
+          "order": 21
+        },
+        {
+          "command": "react.openPreview",
+          "label": "React: Open Dev Preview",
+          "icon": "globe",
+          "when": "editorLangId == 'typescriptreact' || editorLangId == 'javascriptreact'",
+          "order": 22
+        }
+      ]
+    },
+    "keybindings": []
+  }
+}
